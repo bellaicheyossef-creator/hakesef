@@ -1,0 +1,15 @@
+name: keep-supabase-awake
+# פונה ל-Supabase פעם ביום כדי שהפרויקט החינמי לא ייכנס להשהיה
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -fsS "https://gtrfhvelolzugrftvonj.supabase.co/rest/v1/categories?select=id&limit=1" \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd0cmZodmVsb2x6dWdyZnR2b25qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDEyNDcsImV4cCI6MjExMjIxNzI0N30.lTCqHxFGYgcRAqlgZ8nRmCph6hcfFP5uhC5hZCovvS8" \
+            -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd0cmZodmVsb2x6dWdyZnR2b25qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDEyNDcsImV4cCI6MjExMjIxNzI0N30.lTCqHxFGYgcRAqlgZ8nRmCph6hcfFP5uhC5hZCovvS8"
